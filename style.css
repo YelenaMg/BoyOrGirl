@@ -2,17 +2,16 @@
 /* ԳԼՈԲԱԼ ՈՃԵՐ - GENDER REVEAL ՊԱԼԵՏԿԱ */
 /* ---------------------------------------------------- */
 :root {
-    /* ԳԵՆԴԵՐ ՓԱՐԹԻԻ ՀԻՄՆԱԿԱՆ ԳՈՒՅՆԵՐԸ */
-    --color-boy-side: #A4D4D4;   /* Փիրուզագույն/Կապույտ (Տղա) */
-    --color-girl-side: #ECA0B0;  /* Մեղմ Վարդագույն (Աղջիկ) */
-    --color-primary-text: #2A323A; /* Մուգ տեքստ */
-    --color-light: #E0CDB2;      /* ԲԵԺ ՖՈՆ */
-    --color-accent: #6C7A89; /* Միջին մոխրագույն */
+    --color-boy-side: #A4D4D4;   
+    --color-girl-side: #ECA0B0;  
+    --color-primary-text: #2A323A; 
+    --color-light: #E0CDB2;      
+    --color-accent: #6C7A89; 
     
-    /* Տառատեսակներ */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Roboto', sans-serif;
 }
+/* ... (Մնացած CSS-ը մնում է նույնը, ինչ նախորդ պատասխանում էր) ... */
 
 body {
     font-family: var(--font-body);
@@ -34,9 +33,10 @@ body {
     min-height: 100vh; 
     overflow: hidden;
     padding: 0;
+    background-repeat: repeat;
+    background-attachment: fixed; 
+    background-size: 200px; 
 }
-
-/* Գունային գոտիներ */
 .color-split {
     position: absolute;
     top: 0;
@@ -47,8 +47,6 @@ body {
 }
 .left-pink-side { left: 0; background-color: var(--color-girl-side); }
 .right-blue-side { right: 0; background-color: var(--color-boy-side); }
-
-/* ՀԻՄՆԱԿԱՆ ԿՈՆՏԵՅՆԵՐԻ ՈՃԵՐԸ */
 .container {
     max-width: 900px; 
     margin: 0 auto;
@@ -61,7 +59,7 @@ body {
 }
 
 /* ---------------------------------------------------- */
-/* ԱՆԴԱԴԱՐ ԹԱՓՎՈՂ ՊԱՏԿԵՐԱԿՆԵՐԻ ԲԱԺԻՆԸ (ՎԵՐՋՆԱԿԱՆ) */
+/* ԱՆԴԱԴԱՐ ԹԱՓՎՈՂ ՊԱՏԿԵՐԱԿՆԵՐԻ ԲԱԺԻՆԸ */
 /* ---------------------------------------------------- */
 .floating-icons {
     position: absolute;
@@ -73,53 +71,25 @@ body {
     pointer-events: none; 
     overflow: hidden;
 }
-
 .icon {
     position: absolute;
-    opacity: 0.5; /* ԱՎԵԼԻ ՄԵԾ ՏԵՍԱՆԵԼԻՈՒԹՅՈՒՆ */
+    opacity: 0.5; 
     width: var(--size); 
     height: var(--size);
-    animation: float-move var(--duration) linear infinite;
+    animation: float-move calc(var(--icon-index) * 4s + 30s) linear infinite;
 }
-
-/* ՉԱՓԵՐ */
-.icon.small { --size: 50px; --duration: 30s; } 
-.icon.medium { --size: 70px; --duration: 45s; } 
-.icon.large { --size: 90px; --duration: 60s; } 
-
-.icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; 
-    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
-}
-
-/* ԽԱՌԸ ՍԿԻԶԲ (Բացասական delay) */
-.icon:nth-child(1) { left: 10%; animation-delay: -1s; } 
-.icon:nth-child(2) { left: 80%; animation-delay: -5s; } 
-.icon:nth-child(3) { left: 30%; animation-delay: -10s; } 
-.icon:nth-child(4) { left: 65%; animation-delay: -2s; } 
-.icon:nth-child(5) { left: 20%; animation-delay: -7s; } 
-.icon:nth-child(6) { left: 90%; animation-delay: -12s; }
-.icon:nth-child(7) { left: 50%; animation-delay: -4s; }
-.icon:nth-child(8) { left: 5%; animation-delay: -9s; }
-.icon:nth-child(9) { left: 75%; animation-delay: -14s; }
-.icon:nth-child(10) { left: 40%; animation-delay: -3s; }
-.icon:nth-child(11) { left: 95%; animation-delay: -8s; }
-.icon:nth-child(12) { left: 15%; animation-delay: -13s; }
-.icon:nth-child(13) { left: 60%; animation-delay: -6s; }
-.icon:nth-child(14) { left: 25%; animation-delay: -11s; }
-.icon:nth-child(15) { left: 85%; animation-delay: -15s; }
-.icon:nth-child(16) { left: 45%; animation-delay: -17s; }
-.icon:nth-child(17) { left: 70%; animation-delay: -18s; }
-
+.icon.small { --size: 50px; } 
+.icon.medium { --size: 70px; } 
+.icon.large { --size: 90px; } 
+.icon img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2)); }
+.icon:nth-child(even) { left: calc(var(--icon-index) * 5%); animation-delay: calc(var(--icon-index) * -2s); }
+.icon:nth-child(odd) { right: calc(var(--icon-index) * 5%); animation-delay: calc(var(--icon-index) * -3s); }
 
 /* ---------------------------------------------------- */
 /* HERO SECTION և ԴԵՏԱԼՆԵՐ */
 /* ---------------------------------------------------- */
 .hero-section { padding: 100px 0 50px 0; text-align: center; }
 .main-question { font-family: var(--font-heading); font-size: clamp(4em, 12vw, 7em); font-weight: 900; margin-bottom: 25px; text-shadow: 3px 3px 0 var(--color-primary-text), 5px 5px 0 rgba(0, 0, 0, 0.1); line-height: 1.1; }
-.word-boy, .word-girl { display: inline-block; transition: color 0.5s ease-in-out, transform 0.3s ease-out; cursor: pointer; }
 .word-boy { color: var(--color-boy-side); animation: boy-pulse 3s infinite ease-in-out; }
 .word-girl { color: var(--color-girl-side); animation: girl-pulse 3s infinite ease-in-out; }
 .and-word { color: var(--color-primary-text); margin: 0 10px; font-size: 0.8em; }
@@ -127,14 +97,14 @@ body {
 
 /* 1. ԺԱՄԱՆԱԿԻ ԵՎ ՀՐԱՎԵՐԻ ԲԱԺԻՆ */
 .details-section { text-align: center; padding: 30px 0; }
-.text-and-date { background-color: #fff; max-width: 600px; margin: 0 auto; padding: 30px 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 0 5px var(--color-boy-side), 0 0 0 10px var(--color-girl-side); opacity: 0; transform: scale(0.8); animation: box-fade-in 1s ease-out forwards; animation-delay: 1.5s; }
+.text-and-date { background-color: #fff; max-width: 600px; margin: 0 auto; padding: 30px 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 0 5px var(--color-boy-side), 0 0 0 10px var(--color-girl-side); }
 .invitation-text { font-size: 1.25em; margin-bottom: 30px; line-height: 1.8; }
-.invitation-text span { display: inline-block; opacity: 0; transform: translateY(-20px); animation: drop-in 0.6s cubic-bezier(0.2, 0.8, 0.4, 1.2) forwards; margin-right: 5px; }
+.invitation-text span { display: inline-block; margin-right: 5px; } 
 .date-big { font-family: var(--font-heading); font-weight: 900; font-size: clamp(3em, 8vw, 4em); margin: 20px 0; animation: date-pop 2.5s infinite alternate ease-in-out; }
 .date-year { font-size: 0.5em; color: var(--color-accent); }
 .time-location { font-size: 1.1em; color: var(--color-accent); margin-top: 10px; }
 
-/* 2. ՔՆԱԾ ՆՈՐԱԾՆԻ ՆԿԱՐԻ ԲԱԺԻՆԸ (ՕՐՈՐՎԵԼՈՒ ԷՖԵԿՏ) */
+/* IMAGE SECTIONS */
 .image-section { text-align: center; padding: 30px 0 50px 0; }
 .img-baby {
     display: inline-block;
@@ -144,126 +114,57 @@ body {
     background: linear-gradient(135deg, var(--color-girl-side), var(--color-boy-side));
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     position: relative;
-    animation: baby-rock 4s infinite ease-in-out; /* Աջ-ձախ գլորվելու անիմացիա */
+    animation: baby-rock 4s infinite ease-in-out; 
 }
 .animated-icon { width: 80%; height: 80%; object-fit: contain; margin-top: 10%; }
 
-/* 3. ՎԱՅՐԻ ԵՎ ՔԱՐՏԵԶԻ ԲԱԺԻՆԸ (ՓՈՔՐԱՑՎԱԾ, 3D ՇԱԴՈՎՈՎ) */
+
+/* 3. ՎԱՅՐԻ ԵՎ ՔԱՐՏԵԶԻ ԲԱԺԻՆԸ */
 .location-section { text-align: center; padding: 30px 0 50px 0; }
 .line-with-arrow { display: flex; justify-content: center; align-items: center; flex-direction: column; margin-bottom: 25px; }
-.line { width: 2px; height: 60px; background-color: var(--color-accent); box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); transform: scaleY(0); transform-origin: top; animation: line-drop 1s ease-out forwards; animation-delay: 2.5s; margin-bottom: 0; }
-.heart-icon { width: 16px; height: 16px; background-color: var(--color-light); border: 3px solid var(--color-accent); border-radius: 50%; margin-top: -16px; z-index: 15; opacity: 0; animation: fade-in 0.5s forwards; animation-delay: 3s; }
-.arrow { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid var(--color-accent); opacity: 0; animation: fade-in 0.5s forwards; animation-delay: 3.5s; margin-top: 10px; }
-.location-heading { font-family: var(--font-heading); font-style: italic; font-size: clamp(3em, 10vw, 4.5em); font-weight: 700; margin-bottom: 25px; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); }
+.line { width: 2px; height: 60px; background-color: var(--color-accent); box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); margin-bottom: 0; }
+.heart-icon { width: 16px; height: 16px; background-color: var(--color-light); border: 3px solid var(--color-accent); border-radius: 50%; margin-top: -16px; z-index: 15; }
+.arrow { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid var(--color-accent); margin-top: 10px; }
+.location-heading { font-family: var(--font-heading); font-style: italic; font-size: clamp(3em, 10vw, 4.5em); font-weight: 700; margin-bottom: 10px; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); }
 .restaurant-name { font-size: 1.3em; font-weight: 700; color: var(--color-primary-text); text-transform: uppercase; }
 .restaurant-address { font-size: 1.1em; color: var(--color-accent); margin-bottom: 25px; }
-
 .map-embed { 
     position: relative; 
-    padding-bottom: 50%; /* ՔԱՐՏԵԶԻ ԲԱՐՁՐՈՒԹՅԱՆ ՓՈՔՐԱՑՈՒՄ */
+    padding-bottom: 50%; 
     height: 0; 
     overflow: hidden; 
     border-radius: 10px; 
-    
-    /* 3D ՇԱԴՈՎ ԵՎ ԳՈՒՆԱՅԻՆ ՇՐՋԱՆԱԿ */
     box-shadow: 
         0 20px 30px rgba(0, 0, 0, 0.3), 
         0 0 0 5px var(--color-boy-side), 
         0 0 0 10px var(--color-girl-side); 
 }
-.map-embed iframe { 
-    position: absolute; 
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 100%; 
-    border: 0; 
-}
+.map-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
 /* 4. ՔՎԵԱՐԿՈՒԹՅԱՆ ԵՎ RSVP ԲԱԺԻՆԸ */
-.voting-section { text-align: center; padding: 30px 0; }
-.line-decorator { width: 2px; height: 70px; background-color: rgba(0, 0, 0, 0.2); box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); transform: scaleY(0); transform-origin: top; animation: line-drop 1s ease-out forwards; margin: 25px auto; animation-delay: 3.8s; }
-.bottom-line { animation-delay: 4.8s; }
-.voting-heading { font-size: 1.3em; font-weight: 700; margin: 15px 0; }
+.voting-options-section { text-align: center; padding: 30px 0 0 0; }
 .voting-options { display: flex; justify-content: center; gap: 70px; margin-bottom: 30px; }
-.vote-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.3s ease-out; }
+.vote-item { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    cursor: pointer; 
+    transition: transform 0.3s ease-out, opacity 0.5s; /* Ավելացվել է opacity */
+}
 .vote-item:hover { transform: translateY(-5px); }
-.heart { width: 70px; height: 70px; position: relative; margin-bottom: 10px; opacity: 0; animation: fade-in 0.5s forwards; animation-delay: 4.3s; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2)); }
-.heart svg { width: 100%; height: 100%; }
+.vote-item.active-vote { transform: scale(1.1); opacity: 1; }
+.heart { width: 70px; height: 70px; position: relative; margin-bottom: 10px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2)); }
 .pink-heart { color: var(--color-girl-side); }
 .blue-heart { color: var(--color-boy-side); }
-.vote-count { font-size: 1em; font-weight: 400; color: var(--color-accent); opacity: 0; animation: fade-in 0.5s forwards; animation-delay: 4.5s; }
-.rsvp-heading { font-family: var(--font-heading); font-style: italic; font-size: clamp(3em, 10vw, 5em); font-weight: 700; margin: 30px 0 10px 0; opacity: 0; animation: fade-in 0.8s forwards; animation-delay: 5.5s; }
+.vote-count { font-size: 1em; font-weight: 400; color: var(--color-primary-text); }
+
+.voting-section { text-align: center; padding: 0 0 30px 0; }
+.line-decorator { width: 2px; height: 70px; background-color: rgba(0, 0, 0, 0.2); box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); margin: 25px auto; }
+.rsvp-heading { font-family: var(--font-heading); font-style: italic; font-size: clamp(3em, 10vw, 5em); font-weight: 700; margin: 30px 0 10px 0; }
+.voting-heading { font-size: 1.3em; font-weight: 700; margin: 15px 0; }
 
 
-/* ---------------------------------------------------- */
-/* KEYFRAMES */
-/* ---------------------------------------------------- */
-@keyframes boy-pulse { 0% { color: var(--color-boy-side); } 50% { color: var(--color-girl-side); } 100% { color: var(--color-boy-side); } }
-@keyframes girl-pulse { 0% { color: var(--color-girl-side); } 50% { color: var(--color-boy-side); } 100% { color: var(--color-girl-side); } }
-@keyframes box-fade-in { to { opacity: 1; transform: scale(1); } }
-@keyframes drop-in { to { opacity: 1; transform: translateY(0); } }
-@keyframes date-pop { 0% { color: var(--color-primary-text); transform: scale(1); } 50% { color: var(--color-girl-side); transform: scale(1.05); } 100% { color: var(--color-boy-side); transform: scale(1); } }
-@keyframes line-drop { to { transform: scaleY(1); } }
-@keyframes fade-in { to { opacity: 1; } }
-
-/* ԹԱՓՎՈՂ ՊԱՏԿԵՐԱԿՆԵՐԻ ԱՆԻՄԱՑԻԱՆ (Վերևից Ներքև՝ ողջ էջով) */
-@keyframes float-move {
-    0% { transform: translateY(-100vh) rotate(0deg); }
-    100% { transform: translateY(calc(100% + 100vh)) rotate(360deg); } 
-}
-
-/* Քնած նորածնի աջ-ձախ գլորվելու/օրորվելու անիմացիա */
-@keyframes baby-rock {
-    0% { transform: rotate(0deg); } 
-    25% { transform: rotate(3deg); } 
-    75% { transform: rotate(-3deg); }
-    100% { transform: rotate(0deg); } 
-}
-
-/* ---------------------------------------------------- */
-/* ՌԵՍՊՈՆՍԻՎ ԴԻԶԱՅՆԻ ՃՇԳՐՏՈՒՄՆԵՐ */
-/* ---------------------------------------------------- */
-
-@media (max-width: 768px) {
-    /* ՖՈՆԻ ԲԱԺԱՆՈՒՄԸ՝ ՎԵՐԵՎ-ՆԵՐՔԵՎ */
-    .color-split { width: 100%; height: 50vh; min-height: 50vh; }
-    .left-pink-side { left: 0; top: 0; }
-    .right-blue-side { left: 0; top: 50vh; } 
-    .wrapper { min-height: 150vh; }
-    
-    /* ԿՈՆՏԵՅՆԵՐԻ ՃՇԳՐՏՈՒՄ */
-    .container { max-width: 95%; box-shadow: none; padding: 20px 15px; }
-    
-    /* Քարտեզի ճշգրտում բջջայինի համար */
-    .map-embed {
-        padding-bottom: 60%; 
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px var(--color-boy-side), 0 0 0 6px var(--color-girl-side);
-    }
-    
-    /* Քվեարկության Ճշգրտում */
-    .heart { width: 50px; height: 50px; }
-    .voting-options { gap: 30px; }
-}
-
-
-@media (max-width: 480px) {
-    
-    .hero-section { padding: 40px 0 30px 0; }
-    .main-question { font-size: clamp(2.5em, 15vw, 4em); }
-    
-    .text-and-date { padding: 20px 10px; }
-    
-    /* Պատկերակները ավելի փոքր՝ բջջայինի համար */
-    .icon.small { --size: 40px; }
-    .icon.medium { --size: 55px; }
-    .icon.large { --size: 70px; }
-}
-
-
-/* ---------------------------------------------------- */
 /* 5. RSVP ՁԵՎԱԹՂԹԻ ՈՃԵՐԸ */
-/* ---------------------------------------------------- */
 .rsvp-form-container {
     max-width: 450px;
     margin: 40px auto 20px auto;
@@ -271,115 +172,18 @@ body {
     background-color: #fff;
     border-radius: 15px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    border: 3px solid var(--color-boy-side); /* Տալիս է հիմնական գույնի եզրագիծ */
-    animation: box-fade-in 1s ease-out forwards;
-    animation-delay: 6s; /* Թող բացվի վերջում */
+    border: 3px solid var(--color-boy-side); 
 }
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--color-primary-text);
-    font-size: 1.1em;
-}
-
-.form-group input[type="text"],
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--color-accent);
-    border-radius: 8px;
-    box-sizing: border-box;
-    font-size: 1em;
-    font-family: var(--font-body);
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.form-group input[type="text"]:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--color-girl-side);
-    box-shadow: 0 0 5px rgba(236, 160, 176, 0.5); /* Վարդագույն շեշտադրում */
-    outline: none;
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-/* Ռադիո կոճակների ոճեր */
-.radio-options {
-    display: flex;
-    gap: 20px;
-}
-
-.radio-options label {
-    display: flex;
-    align-items: center;
-    font-weight: 400;
-    cursor: pointer;
-    font-size: 1em;
-}
-
-.radio-options input[type="radio"] {
-    width: 20px;
-    height: 20px;
-    margin-right: 5px;
-    accent-color: var(--color-boy-side); /* Հիմնական գույն */
-}
-
-/* Submit կոճակ */
-.submit-button {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    background-color: var(--color-primary-text);
-    color: var(--color-light);
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1em;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.1s;
-    letter-spacing: 0.5px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-}
-
-.submit-button:hover {
-    background-color: var(--color-accent);
-    transform: translateY(-2px);
-}
-
-.submit-button:active {
-    transform: translateY(0);
-}
-
-/* Հաղորդագրությունների ոճեր */
-.message-status {
-    text-align: center;
-    margin-top: 15px;
-    font-weight: 700;
-}
-
-
-/* ՌԵՍՊՈՆՍԻՎ ՃՇԳՐՏՈՒՄ */
-@media (max-width: 480px) {
-    .rsvp-form-container {
-        max-width: 100%;
-        padding: 20px;
-    }
-    .radio-options {
-        flex-direction: column;
-        gap: 10px;
-    }
-}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--color-primary-text); font-size: 1.1em; }
+.form-group input[type="text"], .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--color-accent); border-radius: 8px; box-sizing: border-box; font-size: 1em; font-family: var(--font-body); transition: border-color 0.3s, box-shadow 0.3s; }
+.form-group input[type="text"]:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--color-girl-side); box-shadow: 0 0 5px rgba(236, 160, 176, 0.5); outline: none; }
+.radio-options { display: flex; gap: 20px; }
+.radio-options label { display: flex; align-items: center; font-weight: 400; cursor: pointer; font-size: 1em; }
+.radio-options input[type="radio"] { width: 20px; height: 20px; margin-right: 5px; accent-color: var(--color-boy-side); }
+.submit-button { display: block; width: 100%; padding: 15px; margin-top: 25px; background-color: var(--color-primary-text); color: var(--color-light); border: none; border-radius: 8px; font-size: 1.1em; font-weight: 700; cursor: pointer; transition: background-color 0.3s, transform 0.1s; letter-spacing: 0.5px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); }
+.submit-button:hover { background-color: var(--color-accent); transform: translateY(-2px); }
+.message-status { text-align: center; margin-top: 15px; font-weight: 700; }
 
 /* ---------------------------------------------------- */
 /* FOOTER (ՖՈՒԹԵՐ) ՈՃԵՐԸ */
@@ -388,53 +192,70 @@ body {
     position: relative;
     z-index: 10;
     width: 100%;
-    /* Օգտագործում ենք ֆոնի բեժ գույնը, որպեսզի ներդաշնակ լինի */
     background-color: var(--color-light); 
     padding: 30px 20px;
     text-align: center;
-    border-top: 5px solid var(--color-boy-side); /* Մեջքի գունային ակցենտ */
+    border-top: 5px solid var(--color-boy-side); 
     box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
-    padding-right: 20px;
+}
+.footer-content { max-width: 900px; margin: 0 auto; }
+.heart-line { width: 50px; height: 5px; background: linear-gradient(to right, var(--color-girl-side), var(--color-boy-side)); margin: 10px auto 25px auto; border-radius: 3px; }
+.thank-you-message { font-family: var(--font-heading); font-style: italic; font-size: clamp(1.2em, 4vw, 1.8em); color: var(--color-primary-text); margin-bottom: 10px; }
+.couple-names { font-family: var(--font-heading); font-weight: 700; font-size: 1.1em; color: var(--color-accent); margin-bottom: 20px; }
+.copyright-info { font-size: 0.85em; color: var(--color-accent); opacity: 0.6; }
+
+
+/* ---------------------------------------------------- */
+/* SCROLL REVEAL ԷՖՖԵԿՏԻ ՈՃԵՐԸ */
+/* ---------------------------------------------------- */
+.reveal-content {
+    opacity: 0;
+    transform: translateY(60px); 
+    transition: opacity 1s ease-out, transform 0.8s ease-out;
+}
+.reveal-content.active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.footer-content {
-    max-width: 900px;
-    margin: 0 auto;
-}
 
-.heart-line {
-    width: 50px;
-    height: 5px;
-    background: linear-gradient(to right, var(--color-girl-side), var(--color-boy-side));
-    margin: 10px auto 25px auto;
-    border-radius: 3px;
-}
+/* ---------------------------------------------------- */
+/* KEYFRAMES */
+/* ---------------------------------------------------- */
+@keyframes boy-pulse { 0% { color: var(--color-boy-side); } 50% { color: var(--color-girl-side); } 100% { color: var(--color-boy-side); } }
+@keyframes girl-pulse { 0% { color: var(--color-girl-side); } 50% { color: var(--color-boy-side); } 100% { color: var(--color-girl-side); } }
+@keyframes date-pop { 0% { color: var(--color-primary-text); transform: scale(1); } 50% { color: var(--color-girl-side); transform: scale(1.05); } 100% { color: var(--color-boy-side); transform: scale(1); } }
+@keyframes float-move { 0% { transform: translateY(-100vh) rotate(0deg); } 100% { transform: translateY(calc(100% + 100vh)) rotate(360deg); } }
+@keyframes baby-rock { 0% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0deg); } }
 
-.thank-you-message {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: clamp(1.2em, 4vw, 1.8em);
-    color: var(--color-primary-text);
-    margin-bottom: 10px;
-}
 
-.couple-names {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.1em;
-    color: var(--color-accent);
-    margin-bottom: 20px;
-}
+/* ---------------------------------------------------- */
+/* ՌԵՍՊՈՆՍԻՎ ԴԻԶԱՅՆԻ ՃՇԳՐՏՈՒՄՆԵՐ */
+/* ---------------------------------------------------- */
 
-.copyright-info {
-    font-size: 0.85em;
-    color: var(--color-accent);
-    opacity: 0.6;
-}
-
-/* Ռեսպոնսիվ ճշգրտում */
-@media (max-width: 480px) {
-    .main-footer {
-        padding: 20px 1px;
+@media (max-width: 768px) {
+    .color-split { width: 100%; height: 50vh; min-height: 50vh; }
+    .left-pink-side { left: 0; top: 0; }
+    .right-blue-side { left: 0; top: 50vh; } 
+    .container { max-width: 95%; box-shadow: none; padding: 20px 15px; }
+    .map-embed {
+        padding-bottom: 60%; 
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 0 3px var(--color-boy-side), 0 0 0 6px var(--color-girl-side);
     }
+    .heart { width: 50px; height: 50px; }
+    .voting-options { gap: 30px; }
+}
+
+@media (max-width: 480px) {
+    .hero-section { padding: 40px 0 30px 0; }
+    .main-question { font-size: clamp(2.5em, 15vw, 4em); }
+    .text-and-date { padding: 20px 10px; }
+    .invitation-text { font-size: 1em; }
+    .time-location { font-size: 1em; }
+    .icon.small { --size: 40px; }
+    .icon.medium { --size: 55px; }
+    .icon.large { --size: 70px; }
+    .rsvp-form-container { max-width: 100%; padding: 20px; }
+    .radio-options { flex-direction: column; gap: 10px; }
+    .main-footer { padding: 20px 10px; }
 }
